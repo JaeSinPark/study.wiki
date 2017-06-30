@@ -1,6 +1,4 @@
 
-# Docker && mysql에 virutotal 리포트한 파일 정보 넣기
-
 ## 목차
 
 ### 1. docker

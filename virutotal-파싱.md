@@ -57,13 +57,13 @@
       }
     scan_url   = 'https://www.virustotal.com/vtapi/v2/file/scan'
     report_url = 'https://www.virustotal.com/vtapi/v2/file/report'
-    filenames = os.listdir(os.getcwd())
+    filenames = os.listdir(os.getcwd()) // 파일이 존재하는 디렉토리 위치 얻기
     file_list = []
-    for filename in filenames:
-       if(filename.find('.exe')!=-1):
-           file_list.append(filename)
+    for filename in filenames: 
+       if(filename.find('.exe')!=-1): //exe파일 판별하기
+           file_list.append(filename) 
 
-    for file_check in file_list:
+    for file_check in file_list: // 모든 exe파일 scan후 report한 정보 엑샐파일 만들기
         wbk = xlwt.Workbook()
         file_dir = os.getcwd()
         file_name = file_check
@@ -88,12 +88,13 @@
         sheet.write(0,0,'sha256')
 
         sheet.write_merge(0,0,1,3,scan_response['sha256'])
-        params2 = {'apikey': my_key, 'resource': scan_response['sha256']}
+        params2 = {'apikey': my_key, 'resource': scan_response['sha256']} //리소스 부분은 md5, sha256등 가장최근에 등록된 
+        파일 정보를 가져온다
         report_response = requests.get(report_url,params=params2, headers=headers)
         json_response = report_response.json()
         key =json_response['scans'].keys()
         key_count = 2
-        for i in key:
+        for i in key: //값 집어넣기
             sheet.write(key_count,0,i)
             sheet.write(key_count,1,json_response['scans'][i]['version'])
             sheet.write(key_count,2,json_response['scans'][i]['update'])
